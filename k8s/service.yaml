@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flask-demo-svc
+  labels:
+    app: flask-demo
+spec:
+  type: NodePort
+  selector:
+    app: flask-demo
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
+      name: http
